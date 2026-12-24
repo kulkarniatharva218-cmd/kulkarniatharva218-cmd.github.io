@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>0-to-1 Enterprise GenAI Engine &amp; Support Chatbot — Case Study | Atharva Kulkarni</title>
+  <meta name="description" content="Case study on discovering 35 enterprise AI use cases and shipping a GenAI content engine plus an employee support chatbot resolving 8,000+ queries.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <a href="#case-study-main" class="skip-link">Skip to case study content</a>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="../index.html" class="brand-logo" aria-label="Return to Atharva Kulkarni portfolio homepage">
+        <span class="brand-dot" aria-hidden="true"></span>
+        Atharva Kulkarni
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+      <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="../index.html#about" class="nav-link">About</a></li>
+          <li><a href="../index.html#skills" class="nav-link">Skills</a></li>
+          <li><a href="../index.html#experience" class="nav-link">Experience</a></li>
+          <li><a href="../index.html#projects" class="nav-link">Projects</a></li>
+          <li><a href="../index.html#awards" class="nav-link">Awards</a></li>
+          <li><a href="../index.html#education" class="nav-link">Education</a></li>
+          <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+          <li class="nav-cta-item">
+            <a href="../assets/documents/resume.pdf" class="btn-nav-resume" download>Résumé PDF</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="case-study-main">
+
+    <section class="case-study-hero" aria-labelledby="cs-title">
+      <div class="container">
+        <div class="case-study-topbar">
+          <a href="../index.html#projects" class="back-link"><span aria-hidden="true">&larr;</span> Back to Projects</a>
+          <span class="case-study-domain-badge">CS-02 &bull; Enterprise AI</span>
+        </div>
+
+        <h1 id="cs-title" class="case-study-title">
+          0-to-1 Enterprise GenAI Engine &amp; Support Chatbot
+        </h1>
+
+        <div class="executive-summary-box" role="region" aria-labelledby="exec-heading">
+          <h2 id="exec-heading" class="exec-summary-label">Executive Summary</h2>
+          <p class="exec-summary-text">
+            Conducted structured discovery across internal functions at a leading Indian NBFC to
+            identify 35 high-value enterprise AI opportunities. Shipped two flagship 0-to-1 products
+            into production: an internal GenAI content generation engine that eliminated external
+            copywriting vendor dependency (delivering substantial annualized cost savings), and an
+            employee support chatbot resolving 8,000+ queries in its first quarter at ~90–95% accuracy.
+          </p>
+        </div>
+
+        <dl class="case-study-snapshot-grid">
+          <div class="snapshot-item">
+            <dt>My Role</dt>
+            <dd>Management Trainee — Enterprise AI</dd>
+          </div>
+          <div class="snapshot-item">
+            <dt>Organization</dt>
+            <dd>Leading Indian NBFC (Anonymized)</dd>
+          </div>
+          <div class="snapshot-item">
+            <dt>Discovery Output</dt>
+            <dd>35 Prioritized AI Use Cases</dd>
+          </div>
+          <div class="snapshot-item">
+            <dt>Recognition</dt>
+            <dd>2&times; Consecutive Kudos Awards</dd>
+          </div>
+        </dl>
+
+        <div class="cs-kpi-strip" aria-label="Indicative outcomes">
+          <div class="cs-kpi-card">
+            <p class="cs-kpi-value">35</p>
+            <p class="cs-kpi-label">AI use cases mapped</p>
+          </div>
+          <div class="cs-kpi-card">
+            <p class="cs-kpi-value">8,000+</p>
+            <p class="cs-kpi-label">Queries in 3 months</p>
+          </div>
+          <div class="cs-kpi-card">
+            <p class="cs-kpi-value">~90–95%</p>
+            <p class="cs-kpi-label">Observed accuracy</p>
+          </div>
+          <div class="cs-kpi-card">
+            <p class="cs-kpi-value">Vendor-Free</p>
+            <p class="cs-kpi-label">Internal comms workflow</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <article class="case-study-body">
+      <div class="container case-study-layout">
+
+        <aside class="case-study-toc" aria-label="Case study sections">
+          <p class="toc-heading">Outline</p>
+          <ul class="toc-list">
+            <li><a href="#cs-context">Context &amp; Problem</a></li>
+            <li><a href="#cs-discovery">Discovery Pipeline</a></li>
+            <li><a href="#cs-products">Products Shipped</a></li>
+            <li><a href="#cs-tradeoffs">Trade-Offs</a></li>
+            <li><a href="#cs-outcomes">Outcomes &amp; Learnings</a></li>
+          </ul>
+        </aside>
+
+        <div class="case-study-content">
+          <div class="editorial-note editorial-note--amber" role="note">
+            <span>
+              <strong>Draft Case Study:</strong> Commercial savings figures and internal department
+              labels have been intentionally generalized for confidentiality and are ready for future updates.
+            </span>
+          </div>
+
+          <section id="cs-context" class="cs-block" aria-labelledby="heading-context">
+            <h2 id="heading-context" class="cs-section-title">Context &amp; Problem Statement</h2>
+            <p>
+              Internal HR and operations teams in large financial enterprises handle two recurring
+              drains on time and budget: (1) drafting repetitive internal communications—often
+              outsourced to external vendors at significant recurring cost—and (2) answering high
+              volumes of routine policy, benefits, and process questions from employees.
+            </p>
+            <div class="cs-callout-card">
+              <h3 class="cs-subheading">Problem Statement</h3>
+              <p>
+                Rather than adopting generic AI hype, leadership needed grounded use-case discovery to
+                separate high-ROI internal automations from low-impact experiments—and ship tools that
+                employees would actually adopt accurately.
+              </p>
+            </div>
+          </section>
+
+          <section id="cs-discovery" class="cs-block" aria-labelledby="heading-discovery">
+            <h2 id="heading-discovery" class="cs-section-title">Discovery &amp; Rollout Architecture</h2>
+            <p>
+              Through user interviews and workflow shadowing across internal roles, I cataloged 35
+              candidate AI use cases, scoring each on operational volume, implementation feasibility,
+              and risk sensitivity before prioritizing the top flagship launches.
+            </p>
+
+            <div class="cs-diagram-card">
+              <p class="cs-diagram-caption">Anonymized Enterprise AI Discovery-to-Production Flow</p>
+              <svg viewBox="0 0 700 175" role="img" aria-label="Flow diagram from stakeholder interviews to 35 use cases, prioritization filter, and two live AI products">
+                <rect x="14" y="54" width="132" height="66" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="80" y="80" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" font-weight="700" fill="#0b1526">Stakeholder</text>
+                <text x="80" y="95" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" font-weight="700" fill="#0b1526">Discovery</text>
+                <text x="80" y="110" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#64748b">35 Use Cases</text>
+
+                <line x1="146" y1="87" x2="184" y2="87" stroke="#64748b" stroke-width="2"/>
+                <polygon points="184,82 194,87 184,92" fill="#64748b"/>
+
+                <rect x="196" y="54" width="138" height="66" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="265" y="80" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" font-weight="700" fill="#0b1526">Prioritization</text>
+                <text x="265" y="96" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#1d4ed8">Volume &bull; ROI</text>
+                <text x="265" y="109" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#1d4ed8">Risk &amp; Feasibility</text>
+
+                <path d="M334 74 C362 74, 362 42, 386 42" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+                <polygon points="386,37.5 395,42 386,46.5" fill="#1d4ed8"/>
+
+                <path d="M334 100 C362 100, 362 132, 386 132" fill="none" stroke="#0f766e" stroke-width="1.8"/>
+                <polygon points="386,127.5 395,132 386,136.5" fill="#0f766e"/>
+
+                <rect x="396" y="16" width="166" height="54" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+                <text x="479" y="38" text-anchor="middle" font-size="10.5" font-family="Inter, sans-serif" font-weight="700" fill="#0b1526">GenAI Content Engine</text>
+                <text x="479" y="54" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#1d4ed8">All Internal Comms</text>
+
+                <rect x="396" y="105" width="166" height="54" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.4"/>
+                <text x="479" y="127" text-anchor="middle" font-size="10.5" font-family="Inter, sans-serif" font-weight="700" fill="#115e59">Employee AI Chatbot</text>
+                <text x="479" y="143" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#0f766e">Self-Service Support</text>
+
+                <line x1="562" y1="43" x2="588" y2="43" stroke="#1d4ed8" stroke-width="1.8"/>
+                <line x1="562" y1="132" x2="588" y2="132" stroke="#0f766e" stroke-width="1.8"/>
+
+                <rect x="590" y="16" width="96" height="54" rx="8" fill="#0b1526"/>
+                <text x="638" y="38" text-anchor="middle" font-size="9.5" font-family="Inter, sans-serif" font-weight="700" fill="#ffffff">Cost Saved</text>
+                <text x="638" y="53" text-anchor="middle" font-size="8" font-family="JetBrains Mono, monospace" fill="#93c5fd">No Vendor</text>
+
+                <rect x="590" y="105" width="96" height="54" rx="8" fill="#0b1526"/>
+                <text x="638" y="127" text-anchor="middle" font-size="9.5" font-family="Inter, sans-serif" font-weight="700" fill="#ffffff">8,000+ Qs</text>
+                <text x="638" y="142" text-anchor="middle" font-size="8" font-family="JetBrains Mono, monospace" fill="#5eead4">~90–95% Acc</text>
+              </svg>
+            </div>
+          </section>
+
+          <section id="cs-products" class="cs-block" aria-labelledby="heading-products">
+            <h2 id="heading-products" class="cs-section-title">Two Flagship Products Shipped</h2>
+            <div class="cs-two-col-grid">
+              <div class="cs-comparison-card cs-comparison-card--before">
+                <span class="comparison-badge comparison-badge--after">Product 01</span>
+                <h3 class="cs-subheading">Internal GenAI Content Engine</h3>
+                <p>
+                  Built and rolled out an internal generative AI workflow adopted across HR
+                  communications, enabling teams to generate consistent, brand-aligned drafts on
+                  demand—completely replacing external copywriting vendor dependencies.
+                </p>
+              </div>
+              <div class="cs-comparison-card cs-comparison-card--after">
+                <span class="comparison-badge comparison-badge--after">Product 02</span>
+                <h3 class="cs-subheading">Employee Support Chatbot</h3>
+                <p>
+                  Launched a conversational self-service assistant answering routine employee queries
+                  around internal policies and processes. Handled <strong>8,000+ queries within three
+                  months</strong> with approximately <strong>90–95% answer accuracy</strong>.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="cs-tradeoffs" class="cs-block" aria-labelledby="heading-tradeoffs">
+            <h2 id="heading-tradeoffs" class="cs-section-title">Prioritization &amp; Guardrail Decisions</h2>
+            <ul class="cs-list">
+              <li><strong>Internal Comms First vs. External Customer Content:</strong> Starting with internal communications enabled fast validation and immediate cost savings with lower regulatory exposure than customer-facing disclosures.</li>
+              <li><strong>Accuracy Before Breadth:</strong> Scoping the employee chatbot around well-documented policy areas helped sustain ~90–95% accuracy and build trust during early adoption.</li>
+            </ul>
+          </section>
+
+          <section id="cs-outcomes" class="cs-block" aria-labelledby="heading-outcomes">
+            <h2 id="heading-outcomes" class="cs-section-title">Outcomes &amp; Key Learnings</h2>
+            <div class="cs-outcome-highlight">
+              <h3 class="cs-subheading">Business Impact &amp; Recognition</h3>
+              <p>
+                Delivered significant annualized vendor cost savings by bringing content drafting
+                in-house, deflected 8,000+ support queries inside the first quarter, and earned
+                <strong>two consecutive Kudos Awards</strong> from executive leadership.
+              </p>
+            </div>
+            <div class="cs-learnings-box">
+              <h3 class="cs-subheading">Key Product Learnings</h3>
+              <ul class="cs-list">
+                <li><strong>Start with real workflow pain:</strong> Shadowing teams surfaces repetitive, measurable AI opportunities far better than brainstorming in isolation.</li>
+                <li><strong>Adoption is the real launch metric:</strong> Shipping an AI interface is only step one; monitoring accuracy and usage continuously determines what stays or pivots.</li>
+              </ul>
+            </div>
+          </section>
+
+          <div class="case-study-footer-nav">
+            <a href="lap-digital-journey.html" class="btn btn-secondary">&larr; Prev: Lending Funnel</a>
+            <a href="executive-reporting-rbi.html" class="btn btn-primary">Next: Strategy &amp; Audit &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-name">Atharva Kulkarni</p>
+          <p class="footer-tagline">Technical Product Manager &bull; Digital Lending &amp; Enterprise AI</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <ul class="footer-nav-list">
+            <li><a href="../index.html#about">About</a></li>
+            <li><a href="../index.html#skills">Skills</a></li>
+            <li><a href="../index.html#experience">Experience</a></li>
+            <li><a href="../index.html#projects">Projects</a></li>
+            <li><a href="../index.html#awards">Awards</a></li>
+            <li><a href="../index.html#education">Education</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+            <li><a href="../assets/documents/resume.pdf" download>Résumé (PDF)</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; <span id="current-year">2026</span> Atharva Kulkarni. All rights reserved.</p>
+        <p class="footer-privacy">Privacy Note: No analytics scripts or tracking cookies. Case studies are anonymized and generalized.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Scroll back to top" title="Back to top">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

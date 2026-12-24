@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Batch Root-Cause Fix &amp; AI Tool Sunsetting — Case Study | Atharva Kulkarni</title>
+  <meta name="description" content="Case study on isolating recurring clearing batch failures via payload root-cause analysis and making an evidence-led product sunset decision on an AI resume parser.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <a href="#case-study-main" class="skip-link">Skip to case study content</a>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="../index.html" class="brand-logo" aria-label="Return to Atharva Kulkarni portfolio homepage">
+        <span class="brand-dot" aria-hidden="true"></span>
+        Atharva Kulkarni
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+      <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="../index.html#about" class="nav-link">About</a></li>
+          <li><a href="../index.html#skills" class="nav-link">Skills</a></li>
+          <li><a href="../index.html#experience" class="nav-link">Experience</a></li>
+          <li><a href="../index.html#projects" class="nav-link">Projects</a></li>
+          <li><a href="../index.html#awards" class="nav-link">Awards</a></li>
+          <li><a href="../index.html#education" class="nav-link">Education</a></li>
+          <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+          <li class="nav-cta-item">
+            <a href="../assets/documents/resume.pdf" class="btn-nav-resume" download>Résumé PDF</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="case-study-main">
+
+    <section class="case-study-hero" aria-labelledby="cs-title">
+      <div class="container">
+        <div class="case-study-topbar">
+          <a href="../index.html#projects" class="back-link"><span aria-hidden="true">&larr;</span> Back to Projects</a>
+          <span class="case-study-domain-badge">CS-04 &bull; Systems &amp; Lifecycle</span>
+        </div>
+
+        <h1 id="cs-title" class="case-study-title">
+          Payment Batch Root-Cause Fix &amp; AI Tool Sunsetting
+        </h1>
+
+        <div class="executive-summary-box" role="region" aria-labelledby="exec-heading">
+          <h2 id="exec-heading" class="exec-summary-label">Executive Summary</h2>
+          <p class="exec-summary-text">
+            Two complementary examples of disciplined Technical Product Management: first, tracing
+            recurring enterprise payment/clearing batch failures down to a single unpopulated
+            upstream payload field to eliminate manual reconciliation; second, launching an internal
+            AI resume parser, measuring adoption telemetry, diagnosing UX friction, and making the
+            objective call to sunset it rather than sinking resources into low adoption.
+          </p>
+        </div>
+
+        <dl class="case-study-snapshot-grid">
+          <div class="snapshot-item">
+            <dt>My Role</dt>
+            <dd>Technical Analyst &amp; Product Owner</dd>
+          </div>
+          <div class="snapshot-item">
+            <dt>Organization</dt>
+            <dd>Leading Indian NBFC (Anonymized)</dd>
+          </div>
+          <div class="snapshot-item">
+            <dt>Methods</dt>
+            <dd>SQL / Payload RCA &bull; Telemetry</dd>
+          </div>
+          <div class="snapshot-item">
+            <dt>Collaboration</dt>
+            <dd>Vendor Dev Team &amp; Internal Ops</dd>
+          </div>
+        </dl>
+
+        <div class="cs-kpi-strip" aria-label="Indicative outcomes">
+          <div class="cs-kpi-card">
+            <p class="cs-kpi-value">1 Field</p>
+            <p class="cs-kpi-label">Root cause isolated</p>
+          </div>
+          <div class="cs-kpi-card">
+            <p class="cs-kpi-value">Zero</p>
+            <p class="cs-kpi-label">Post-fix repeat failures</p>
+          </div>
+          <div class="cs-kpi-card">
+            <p class="cs-kpi-value">Manual Off</p>
+            <p class="cs-kpi-label">Reconciliation eliminated</p>
+          </div>
+          <div class="cs-kpi-card">
+            <p class="cs-kpi-value">Sunset</p>
+            <p class="cs-kpi-label">Evidence-led lifecycle call</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <article class="case-study-body">
+      <div class="container case-study-layout">
+
+        <aside class="case-study-toc" aria-label="Case study sections">
+          <p class="toc-heading">Outline</p>
+          <ul class="toc-list">
+            <li><a href="#cs-batch">Part 1: Batch RCA</a></li>
+            <li><a href="#cs-diagram">Payload Trace Flow</a></li>
+            <li><a href="#cs-sunset">Part 2: Tool Sunset</a></li>
+            <li><a href="#cs-outcomes">Outcomes &amp; Learnings</a></li>
+          </ul>
+        </aside>
+
+        <div class="case-study-content">
+          <div class="editorial-note editorial-note--amber" role="note">
+            <span>
+              <strong>Draft Case Study:</strong> Payment platform and vendor partner names have been
+              generalized to maintain strict confidentiality.
+            </span>
+          </div>
+
+          <section id="cs-batch" class="cs-block" aria-labelledby="heading-batch">
+            <h2 id="heading-batch" class="cs-section-title">Part 1 — Eliminating Recurring Batch Failures</h2>
+            <p>
+              Recurring failures in an enterprise payment and clearing claims batch workflow were
+              forcing operations teams into tedious, error-prone manual reconciliation. Rather than
+              treating each failed run as an isolated ticket, I examined the raw payload structure
+              and upstream data flow end to end.
+            </p>
+            <div class="cs-callout-card">
+              <h3 class="cs-subheading">Root Cause Found</h3>
+              <p>
+                Payload inspection isolated the recurring rejection to a <strong>single unpopulated
+                data field</strong> passed from the upstream system. Partnering directly with the
+                external development team on an upstream fix resolved the issue at its source.
+              </p>
+            </div>
+          </section>
+
+          <section id="cs-diagram" class="cs-block" aria-labelledby="heading-diagram">
+            <h2 id="heading-diagram" class="cs-section-title">Root-Cause Analysis Flow</h2>
+            <div class="cs-diagram-card">
+              <p class="cs-diagram-caption">Anonymized Upstream Payload Remediation Flow</p>
+              <svg viewBox="0 0 700 132" role="img" aria-label="Flow showing recurring batch failures traced via SQL and payload inspection to one unpopulated field, upstream fix, and zero post-fix failures">
+                <rect x="14" y="32" width="142" height="66" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+                <text x="85" y="59" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" font-weight="700" fill="#9f1239">Batch Failures</text>
+                <text x="85" y="76" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#be123c">Manual Reconciliation</text>
+
+                <line x1="156" y1="65" x2="188" y2="65" stroke="#64748b" stroke-width="2"/>
+                <polygon points="188,60 198,65 188,70" fill="#64748b"/>
+
+                <rect x="200" y="32" width="148" height="66" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="274" y="59" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" font-weight="700" fill="#0b1526">Payload RCA</text>
+                <text x="274" y="76" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#1d4ed8">1 Unpopulated Field</text>
+
+                <line x1="348" y1="65" x2="380" y2="65" stroke="#64748b" stroke-width="2"/>
+                <polygon points="380,60 390,65 380,70" fill="#64748b"/>
+
+                <rect x="392" y="32" width="138" height="66" rx="8" fill="#0b1526"/>
+                <text x="461" y="59" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" font-weight="700" fill="#ffffff">Upstream Fix</text>
+                <text x="461" y="76" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#93c5fd">Partner Dev Sync</text>
+
+                <line x1="530" y1="65" x2="562" y2="65" stroke="#0f766e" stroke-width="2"/>
+                <polygon points="562,60 572,65 562,70" fill="#0f766e"/>
+
+                <rect x="574" y="32" width="112" height="66" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+                <text x="630" y="59" text-anchor="middle" font-size="10.5" font-family="Inter, sans-serif" font-weight="700" fill="#115e59">Clean Runs</text>
+                <text x="630" y="76" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#0f766e">Zero Repeats</text>
+              </svg>
+            </div>
+          </section>
+
+          <section id="cs-sunset" class="cs-block" aria-labelledby="heading-sunset">
+            <h2 id="heading-sunset" class="cs-section-title">Part 2 — Product Lifecycle Governance: Sunsetting an AI Tool</h2>
+            <p>
+              Strong product management also means knowing when to stop. After building and launching
+              an <strong>AI resume parser</strong> for targeted hiring requisitions, I tracked
+              post-launch adoption telemetry closely rather than assuming launch equated to success.
+            </p>
+            <div class="cs-two-col-grid">
+              <div class="cs-comparison-card cs-comparison-card--before">
+                <span class="comparison-badge comparison-badge--before">Signal Observed</span>
+                <h3 class="cs-subheading">UI Friction in Practice</h3>
+                <p>
+                  Post-launch usage telemetry and workflow reviews surfaced UI friction that kept
+                  adoption below the threshold needed to justify continued maintenance.
+                </p>
+              </div>
+              <div class="cs-comparison-card cs-comparison-card--after">
+                <span class="comparison-badge comparison-badge--after">Decision Taken</span>
+                <h3 class="cs-subheading">Decisive Sunset</h3>
+                <p>
+                  Rather than letting a low-adoption tool accumulate maintenance debt, I documented the
+                  friction insights and sunsetted the tool cleanly—freeing bandwidth for higher-ROI AI products.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="cs-outcomes" class="cs-block" aria-labelledby="heading-outcomes">
+            <h2 id="heading-outcomes" class="cs-section-title">Outcomes &amp; Key Learnings</h2>
+            <div class="cs-outcome-highlight">
+              <h3 class="cs-subheading">Combined Impact</h3>
+              <p>
+                Achieved <strong>zero post-fix batch failures</strong> and eliminated manual clearing
+                reconciliation, while reallocating AI engineering focus away from a low-adoption parser
+                toward higher-impact enterprise automation.
+              </p>
+            </div>
+            <div class="cs-learnings-box">
+              <h3 class="cs-subheading">Key Product Learnings</h3>
+              <ul class="cs-list">
+                <li><strong>Fix upstream data contracts, not downstream symptoms:</strong> One thorough payload inspection saves months of recurring operational workarounds.</li>
+                <li><strong>Sunsetting is a product win:</strong> Closing low-adoption experiments with clear telemetry frees teams to double down on tools users genuinely adopt.</li>
+              </ul>
+            </div>
+          </section>
+
+          <div class="case-study-footer-nav">
+            <a href="executive-reporting-rbi.html" class="btn btn-secondary">&larr; Prev: Strategy &amp; Audit</a>
+            <a href="hrms-greenfield-rollout.html" class="btn btn-primary">Next: 90-Day HRMS Rollout &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-name">Atharva Kulkarni</p>
+          <p class="footer-tagline">Technical Product Manager &bull; Digital Lending &amp; Enterprise AI</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <ul class="footer-nav-list">
+            <li><a href="../index.html#about">About</a></li>
+            <li><a href="../index.html#skills">Skills</a></li>
+            <li><a href="../index.html#experience">Experience</a></li>
+            <li><a href="../index.html#projects">Projects</a></li>
+            <li><a href="../index.html#awards">Awards</a></li>
+            <li><a href="../index.html#education">Education</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+            <li><a href="../assets/documents/resume.pdf" download>Résumé (PDF)</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; <span id="current-year">2026</span> Atharva Kulkarni. All rights reserved.</p>
+        <p class="footer-privacy">Privacy Note: No analytics scripts or tracking cookies. Case studies are anonymized and generalized.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Scroll back to top" title="Back to top">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>
