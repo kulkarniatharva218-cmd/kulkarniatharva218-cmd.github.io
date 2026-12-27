@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Payment Batch Root-Cause Fix &amp; AI Tool Sunsetting — Case Study | Atharva Kulkarni</title>
-  <meta name="description" content="Case study on isolating recurring clearing batch failures via payload root-cause analysis and making an evidence-led product sunset decision on an AI resume parser.">
+  <title>Payment Batch Failure Root-Cause Fix — Case Study | Atharva Kulkarni</title>
+  <meta name="description" content="Case study on tracing 4 months of recurring batch job file conversion failures to a missing upstream field and eliminating 2 hours/day of manual reconciliation.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,7 +34,7 @@
           <li><a href="../index.html#about" class="nav-link">About</a></li>
           <li><a href="../index.html#skills" class="nav-link">Skills</a></li>
           <li><a href="../index.html#experience" class="nav-link">Experience</a></li>
-          <li><a href="../index.html#projects" class="nav-link">Projects</a></li>
+          <li><a href="../index.html#projects" class="nav-link">Case Studies</a></li>
           <li><a href="../index.html#awards" class="nav-link">Awards</a></li>
           <li><a href="../index.html#education" class="nav-link">Education</a></li>
           <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
@@ -51,60 +51,59 @@
     <section class="case-study-hero" aria-labelledby="cs-title">
       <div class="container">
         <div class="case-study-topbar">
-          <a href="../index.html#projects" class="back-link"><span aria-hidden="true">&larr;</span> Back to Projects</a>
-          <span class="case-study-domain-badge">CS-04 &bull; Systems &amp; Lifecycle</span>
+          <a href="../index.html#projects" class="back-link"><span aria-hidden="true">&larr;</span> Back to Case Studies</a>
+          <span class="case-study-domain-badge">CS-03 &bull; Systems &amp; RCA</span>
         </div>
 
         <h1 id="cs-title" class="case-study-title">
-          Payment Batch Root-Cause Fix &amp; AI Tool Sunsetting
+          Payment Batch Failure Root-Cause Fix
         </h1>
 
         <div class="executive-summary-box" role="region" aria-labelledby="exec-heading">
-          <h2 id="exec-heading" class="exec-summary-label">Executive Summary</h2>
+          <h2 id="exec-heading" class="exec-summary-label">Summary</h2>
           <p class="exec-summary-text">
-            Two complementary examples of disciplined Technical Product Management: first, tracing
-            recurring enterprise payment/clearing batch failures down to a single unpopulated
-            upstream payload field to eliminate manual reconciliation; second, launching an internal
-            AI resume parser, measuring adoption telemetry, diagnosing UX friction, and making the
-            objective call to sunset it rather than sinking resources into low adoption.
+            Investigated recurring payment and clearing batch job file conversion failures that had
+            persisted for 4 months, isolated a missing upstream field, and shipped a permanent
+            upstream fix—eliminating ~2 hours per day of manual reconciliation and subsequent file
+            failure alerts.
           </p>
         </div>
 
         <dl class="case-study-snapshot-grid">
           <div class="snapshot-item">
             <dt>My Role</dt>
-            <dd>Technical Analyst &amp; Product Owner</dd>
+            <dd>Deputy Unit Manager</dd>
           </div>
           <div class="snapshot-item">
-            <dt>Organization</dt>
-            <dd>Leading Indian NBFC (Anonymized)</dd>
+            <dt>Dates</dt>
+            <dd>Jun 2023 – Jul 2024</dd>
           </div>
           <div class="snapshot-item">
-            <dt>Methods</dt>
-            <dd>SQL / Payload RCA &bull; Telemetry</dd>
+            <dt>Prior Duration</dt>
+            <dd>4 Months Recurring</dd>
           </div>
           <div class="snapshot-item">
-            <dt>Collaboration</dt>
-            <dd>Vendor Dev Team &amp; Internal Ops</dd>
+            <dt>Manual Effort Saved</dt>
+            <dd>~2 Hours / Day</dd>
           </div>
         </dl>
 
-        <div class="cs-kpi-strip" aria-label="Indicative outcomes">
+        <div class="cs-kpi-strip" aria-label="Selected outcomes">
+          <div class="cs-kpi-card">
+            <p class="cs-kpi-value">4 Months</p>
+            <p class="cs-kpi-label">Recurring issue ended</p>
+          </div>
+          <div class="cs-kpi-card">
+            <p class="cs-kpi-value">~2 hrs/day</p>
+            <p class="cs-kpi-label">Manual recon eliminated</p>
+          </div>
           <div class="cs-kpi-card">
             <p class="cs-kpi-value">1 Field</p>
-            <p class="cs-kpi-label">Root cause isolated</p>
+            <p class="cs-kpi-label">Upstream gap isolated</p>
           </div>
           <div class="cs-kpi-card">
-            <p class="cs-kpi-value">Zero</p>
-            <p class="cs-kpi-label">Post-fix repeat failures</p>
-          </div>
-          <div class="cs-kpi-card">
-            <p class="cs-kpi-value">Manual Off</p>
-            <p class="cs-kpi-label">Reconciliation eliminated</p>
-          </div>
-          <div class="cs-kpi-card">
-            <p class="cs-kpi-value">Sunset</p>
-            <p class="cs-kpi-label">Evidence-led lifecycle call</p>
+            <p class="cs-kpi-value">0 Alerts</p>
+            <p class="cs-kpi-label">File failure alerts post-fix</p>
           </div>
         </div>
       </div>
@@ -116,121 +115,136 @@
         <aside class="case-study-toc" aria-label="Case study sections">
           <p class="toc-heading">Outline</p>
           <ul class="toc-list">
-            <li><a href="#cs-batch">Part 1: Batch RCA</a></li>
-            <li><a href="#cs-diagram">Payload Trace Flow</a></li>
-            <li><a href="#cs-sunset">Part 2: Tool Sunset</a></li>
-            <li><a href="#cs-outcomes">Outcomes &amp; Learnings</a></li>
+            <li><a href="#cs-problem">Problem</a></li>
+            <li><a href="#cs-evidence">Evidence</a></li>
+            <li><a href="#cs-role">My Role</a></li>
+            <li><a href="#cs-options">Options Considered</a></li>
+            <li><a href="#cs-decision">Decision</a></li>
+            <li><a href="#cs-result">Result</a></li>
+            <li><a href="#cs-lesson">Lesson</a></li>
           </ul>
         </aside>
 
         <div class="case-study-content">
-          <div class="editorial-note editorial-note--amber" role="note">
-            <span>
-              <strong>Draft Case Study:</strong> Payment platform and vendor partner names have been
-              generalized to maintain strict confidentiality.
-            </span>
-          </div>
 
-          <section id="cs-batch" class="cs-block" aria-labelledby="heading-batch">
-            <h2 id="heading-batch" class="cs-section-title">Part 1 — Eliminating Recurring Batch Failures</h2>
+          <section id="cs-problem" class="cs-block" aria-labelledby="heading-problem">
+            <h2 id="heading-problem" class="cs-section-title">1. Problem</h2>
             <p>
-              Recurring failures in an enterprise payment and clearing claims batch workflow were
-              forcing operations teams into tedious, error-prone manual reconciliation. Rather than
-              treating each failed run as an isolated ticket, I examined the raw payload structure
-              and upstream data flow end to end.
+              For roughly 4 months, an enterprise payment and clearing batch job repeatedly failed
+              during file conversion. Every failure triggered alerts and forced the operations team
+              into manual reconciliation averaging ~2 hours per day.
             </p>
-            <div class="cs-callout-card">
-              <h3 class="cs-subheading">Root Cause Found</h3>
-              <p>
-                Payload inspection isolated the recurring rejection to a <strong>single unpopulated
-                data field</strong> passed from the upstream system. Partnering directly with the
-                external development team on an upstream fix resolved the issue at its source.
-              </p>
-            </div>
           </section>
 
-          <section id="cs-diagram" class="cs-block" aria-labelledby="heading-diagram">
-            <h2 id="heading-diagram" class="cs-section-title">Root-Cause Analysis Flow</h2>
+          <section id="cs-evidence" class="cs-block" aria-labelledby="heading-evidence">
+            <h2 id="heading-evidence" class="cs-section-title">2. Evidence</h2>
+            <p>
+              Instead of treating each daily failure alert as a standalone incident, I analyzed the
+              actual batch job file that failed to convert and traced the rejection directly to a
+              <strong>single missing upstream field</strong> preventing clean conversion.
+            </p>
+          </section>
+
+          <section id="cs-role" class="cs-block" aria-labelledby="heading-role">
+            <h2 id="heading-role" class="cs-section-title">3. My Role</h2>
+            <p>
+              As <strong>Deputy Unit Manager</strong> (Jun 2023 – Jul 2024), I inspected the failing
+              batch job file, pinpointed the exact missing field, documented the upstream fix needed,
+              and coordinated implementation with the partner development team.
+            </p>
+          </section>
+
+          <section id="cs-options" class="cs-block" aria-labelledby="heading-options">
+            <h2 id="heading-options" class="cs-section-title">4. Options Considered</h2>
+            <ul class="cs-list">
+              <li>
+                <strong>Continue Manual Daily Reconciliation:</strong> Preserved short-term continuity
+                but consumed ~2 hours every day and carried recurring error risk.
+              </li>
+              <li>
+                <strong>Upstream Field Addition:</strong> Populate the missing field at the source
+                system so every generated batch job file converts cleanly without downstream patches.
+              </li>
+            </ul>
+          </section>
+
+          <section id="cs-decision" class="cs-block" aria-labelledby="heading-decision">
+            <h2 id="heading-decision" class="cs-section-title">5. Decision</h2>
+            <p>
+              Chose the permanent <strong>upstream fix</strong>—adding the missing field at the
+              source in partnership with the external development team so the batch job stopped
+              failing altogether.
+            </p>
+
             <div class="cs-diagram-card">
-              <p class="cs-diagram-caption">Anonymized Upstream Payload Remediation Flow</p>
-              <svg viewBox="0 0 700 132" role="img" aria-label="Flow showing recurring batch failures traced via SQL and payload inspection to one unpopulated field, upstream fix, and zero post-fix failures">
-                <rect x="14" y="32" width="142" height="66" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
-                <text x="85" y="59" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" font-weight="700" fill="#9f1239">Batch Failures</text>
-                <text x="85" y="76" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#be123c">Manual Reconciliation</text>
+              <p class="cs-diagram-caption">Anonymized Upstream Field Remediation Flow</p>
+              <svg viewBox="0 0 700 132" role="img" aria-label="Flow showing 4 months of batch job conversion failures at 2 hours per day manual reconciliation, batch file analysis identifying a missing field, upstream fix, and zero failure alerts">
+                <rect x="14" y="32" width="146" height="66" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+                <text x="87" y="57" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" font-weight="700" fill="#9f1239">Batch Fails (4 mo)</text>
+                <text x="87" y="74" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#be123c">~2 hrs/day manual recon</text>
 
-                <line x1="156" y1="65" x2="188" y2="65" stroke="#64748b" stroke-width="2"/>
-                <polygon points="188,60 198,65 188,70" fill="#64748b"/>
+                <line x1="160" y1="65" x2="190" y2="65" stroke="#64748b" stroke-width="2"/>
+                <polygon points="190,60 200,65 190,70" fill="#64748b"/>
 
-                <rect x="200" y="32" width="148" height="66" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
-                <text x="274" y="59" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" font-weight="700" fill="#0b1526">Payload RCA</text>
-                <text x="274" y="76" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#1d4ed8">1 Unpopulated Field</text>
+                <rect x="202" y="32" width="146" height="66" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="275" y="57" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" font-weight="700" fill="#0b1526">File Analysis</text>
+                <text x="275" y="74" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#1d4ed8">1 Missing Field Found</text>
 
-                <line x1="348" y1="65" x2="380" y2="65" stroke="#64748b" stroke-width="2"/>
-                <polygon points="380,60 390,65 380,70" fill="#64748b"/>
+                <line x1="348" y1="65" x2="378" y2="65" stroke="#64748b" stroke-width="2"/>
+                <polygon points="378,60 388,65 378,70" fill="#64748b"/>
 
-                <rect x="392" y="32" width="138" height="66" rx="8" fill="#0b1526"/>
-                <text x="461" y="59" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" font-weight="700" fill="#ffffff">Upstream Fix</text>
-                <text x="461" y="76" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#93c5fd">Partner Dev Sync</text>
+                <rect x="390" y="32" width="138" height="66" rx="8" fill="#0b1526"/>
+                <text x="459" y="57" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" font-weight="700" fill="#ffffff">Upstream Fix</text>
+                <text x="459" y="74" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#93c5fd">Field Added at Source</text>
 
-                <line x1="530" y1="65" x2="562" y2="65" stroke="#0f766e" stroke-width="2"/>
-                <polygon points="562,60 572,65 562,70" fill="#0f766e"/>
+                <line x1="528" y1="65" x2="558" y2="65" stroke="#0f766e" stroke-width="2"/>
+                <polygon points="558,60 568,65 558,70" fill="#0f766e"/>
 
-                <rect x="574" y="32" width="112" height="66" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
-                <text x="630" y="59" text-anchor="middle" font-size="10.5" font-family="Inter, sans-serif" font-weight="700" fill="#115e59">Clean Runs</text>
-                <text x="630" y="76" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#0f766e">Zero Repeats</text>
+                <rect x="570" y="32" width="116" height="66" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+                <text x="628" y="57" text-anchor="middle" font-size="10.5" font-family="Inter, sans-serif" font-weight="700" fill="#115e59">Clean Runs</text>
+                <text x="628" y="74" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#0f766e">0 Failure Alerts</text>
               </svg>
             </div>
           </section>
 
-          <section id="cs-sunset" class="cs-block" aria-labelledby="heading-sunset">
-            <h2 id="heading-sunset" class="cs-section-title">Part 2 — Product Lifecycle Governance: Sunsetting an AI Tool</h2>
-            <p>
-              Strong product management also means knowing when to stop. After building and launching
-              an <strong>AI resume parser</strong> for targeted hiring requisitions, I tracked
-              post-launch adoption telemetry closely rather than assuming launch equated to success.
-            </p>
-            <div class="cs-two-col-grid">
-              <div class="cs-comparison-card cs-comparison-card--before">
-                <span class="comparison-badge comparison-badge--before">Signal Observed</span>
-                <h3 class="cs-subheading">UI Friction in Practice</h3>
-                <p>
-                  Post-launch usage telemetry and workflow reviews surfaced UI friction that kept
-                  adoption below the threshold needed to justify continued maintenance.
-                </p>
+          <section id="cs-result" class="cs-block" aria-labelledby="heading-result">
+            <h2 id="heading-result" class="cs-section-title">6. Result</h2>
+            <dl class="cs-result-grid">
+              <div class="cs-result-item">
+                <dt>Baseline</dt>
+                <dd>~2 hours/day of manual reconciliation across 4 months of recurring conversion failures.</dd>
               </div>
-              <div class="cs-comparison-card cs-comparison-card--after">
-                <span class="comparison-badge comparison-badge--after">Decision Taken</span>
-                <h3 class="cs-subheading">Decisive Sunset</h3>
-                <p>
-                  Rather than letting a low-adoption tool accumulate maintenance debt, I documented the
-                  friction insights and sunsetted the tool cleanly—freeing bandwidth for higher-ROI AI products.
-                </p>
+              <div class="cs-result-item">
+                <dt>Period</dt>
+                <dd>Ongoing production operations following deployment of the upstream field fix.</dd>
               </div>
+              <div class="cs-result-item">
+                <dt>Measurement</dt>
+                <dd>Automated batch file failure alerts—zero conversion failure alerts raised post-fix.</dd>
+              </div>
+            </dl>
+            <div class="cs-outcome-highlight">
+              <p>
+                <strong>Zero subsequent file failure alerts</strong> and complete elimination of the
+                daily <strong>~2-hour manual reconciliation</strong> routine.
+              </p>
             </div>
           </section>
 
-          <section id="cs-outcomes" class="cs-block" aria-labelledby="heading-outcomes">
-            <h2 id="heading-outcomes" class="cs-section-title">Outcomes &amp; Key Learnings</h2>
-            <div class="cs-outcome-highlight">
-              <h3 class="cs-subheading">Combined Impact</h3>
-              <p>
-                Achieved <strong>zero post-fix batch failures</strong> and eliminated manual clearing
-                reconciliation, while reallocating AI engineering focus away from a low-adoption parser
-                toward higher-impact enterprise automation.
-              </p>
-            </div>
+          <section id="cs-lesson" class="cs-block" aria-labelledby="heading-lesson">
+            <h2 id="heading-lesson" class="cs-section-title">7. Lesson</h2>
             <div class="cs-learnings-box">
-              <h3 class="cs-subheading">Key Product Learnings</h3>
-              <ul class="cs-list">
-                <li><strong>Fix upstream data contracts, not downstream symptoms:</strong> One thorough payload inspection saves months of recurring operational workarounds.</li>
-                <li><strong>Sunsetting is a product win:</strong> Closing low-adoption experiments with clear telemetry frees teams to double down on tools users genuinely adopt.</li>
-              </ul>
+              <p>
+                Teams often normalize recurring manual workarounds as "just ops." Inspecting one
+                failing source file end to end and fixing the missing upstream field eliminates the
+                root cause permanently.
+              </p>
             </div>
           </section>
 
           <div class="case-study-footer-nav">
-            <a href="executive-reporting-rbi.html" class="btn btn-secondary">&larr; Prev: Strategy &amp; Audit</a>
-            <a href="hrms-greenfield-rollout.html" class="btn btn-primary">Next: 90-Day HRMS Rollout &rarr;</a>
+            <a href="enterprise-ai-suite.html" class="btn btn-secondary">&larr; Prev: Enterprise AI</a>
+            <a href="../index.html#projects" class="btn btn-primary">All Case Studies &rarr;</a>
           </div>
         </div>
       </div>
@@ -242,14 +256,14 @@
       <div class="footer-top">
         <div>
           <p class="footer-name">Atharva Kulkarni</p>
-          <p class="footer-tagline">Technical Product Manager &bull; Digital Lending &amp; Enterprise AI</p>
+          <p class="footer-tagline">Product Manager &bull; Digital Lending &amp; Enterprise AI</p>
         </div>
         <nav aria-label="Footer navigation">
           <ul class="footer-nav-list">
             <li><a href="../index.html#about">About</a></li>
             <li><a href="../index.html#skills">Skills</a></li>
             <li><a href="../index.html#experience">Experience</a></li>
-            <li><a href="../index.html#projects">Projects</a></li>
+            <li><a href="../index.html#projects">Case Studies</a></li>
             <li><a href="../index.html#awards">Awards</a></li>
             <li><a href="../index.html#education">Education</a></li>
             <li><a href="../index.html#contact">Contact</a></li>
@@ -259,7 +273,7 @@
       </div>
       <div class="footer-bottom">
         <p class="footer-copyright">&copy; <span id="current-year">2026</span> Atharva Kulkarni. All rights reserved.</p>
-        <p class="footer-privacy">Privacy Note: No analytics scripts or tracking cookies. Case studies are anonymized and generalized.</p>
+        <p class="footer-privacy">Privacy Note: No analytics scripts or tracking cookies. Employer and customer data are anonymized.</p>
       </div>
     </div>
   </footer>

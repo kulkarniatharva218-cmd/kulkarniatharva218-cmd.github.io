@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Secured Lending Funnel Revamp &amp; In-Journey AI — Case Study | Atharva Kulkarni</title>
-  <meta name="description" content="Case study on redesigning a digital Loan Against Property journey with consent-led capture, in-journey AI assistance, and dynamic lead routing.">
+  <meta name="description" content="Case study on redesigning a digital Loan Against Property funnel with early consent capture, in-journey AI assistance, and dynamic lead routing.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,7 +34,7 @@
           <li><a href="../index.html#about" class="nav-link">About</a></li>
           <li><a href="../index.html#skills" class="nav-link">Skills</a></li>
           <li><a href="../index.html#experience" class="nav-link">Experience</a></li>
-          <li><a href="../index.html#projects" class="nav-link">Projects</a></li>
+          <li><a href="../index.html#projects" class="nav-link">Case Studies</a></li>
           <li><a href="../index.html#awards" class="nav-link">Awards</a></li>
           <li><a href="../index.html#education" class="nav-link">Education</a></li>
           <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
@@ -51,8 +51,8 @@
     <section class="case-study-hero" aria-labelledby="cs-title">
       <div class="container">
         <div class="case-study-topbar">
-          <a href="../index.html#projects" class="back-link"><span aria-hidden="true">&larr;</span> Back to Projects</a>
-          <span class="case-study-domain-badge">CS-01 &bull; Digital Lending &amp; AI</span>
+          <a href="../index.html#projects" class="back-link"><span aria-hidden="true">&larr;</span> Back to Case Studies</a>
+          <span class="case-study-domain-badge">CS-01 &bull; Digital Lending</span>
         </div>
 
         <h1 id="cs-title" class="case-study-title">
@@ -60,28 +60,26 @@
         </h1>
 
         <div class="executive-summary-box" role="region" aria-labelledby="exec-heading">
-          <h2 id="exec-heading" class="exec-summary-label">Executive Summary</h2>
+          <h2 id="exec-heading" class="exec-summary-label">Summary</h2>
           <p class="exec-summary-text">
-            Led the end-to-end redesign of a Loan Against Property (LAP) digital application journey
-            across web and mobile at a leading Indian NBFC. By moving consent-led lead capture earlier
-            in the funnel, shipping three embedded AI guidance features, and implementing conditional
-            routing across direct, partner, and Home Loan cross-sell paths, the initiative drove
-            approximately 45% higher lead generation, ~20% improved retention, and reduced journey
-            drop-off from ~5% to ~1%.
+            Redesigned an end-to-end Loan Against Property digital journey across web and mobile
+            at a leading Indian NBFC—moving consent-led lead capture to Page 1, adding three
+            embedded AI guidance features, and building conditional routing across direct, partner,
+            and Home Loan cross-sell paths.
           </p>
         </div>
 
         <dl class="case-study-snapshot-grid">
           <div class="snapshot-item">
             <dt>My Role</dt>
-            <dd>Senior BA / Technical Product Manager</dd>
+            <dd>Technical Product Manager</dd>
           </div>
           <div class="snapshot-item">
-            <dt>Organization</dt>
-            <dd>Leading Indian NBFC (Anonymized)</dd>
+            <dt>Dates</dt>
+            <dd>Nov 2025 – Present</dd>
           </div>
           <div class="snapshot-item">
-            <dt>Engineering Scope</dt>
+            <dt>Scope</dt>
             <dd>4 Squads &bull; 40+ User Stories</dd>
           </div>
           <div class="snapshot-item">
@@ -90,7 +88,7 @@
           </div>
         </dl>
 
-        <div class="cs-kpi-strip" aria-label="Indicative outcomes">
+        <div class="cs-kpi-strip" aria-label="Selected outcomes">
           <div class="cs-kpi-card">
             <p class="cs-kpi-value">~45%</p>
             <p class="cs-kpi-label">Higher lead generation</p>
@@ -117,96 +115,87 @@
         <aside class="case-study-toc" aria-label="Case study sections">
           <p class="toc-heading">Outline</p>
           <ul class="toc-list">
-            <li><a href="#cs-context">Context &amp; Problem</a></li>
-            <li><a href="#cs-role">Role &amp; Architecture</a></li>
-            <li><a href="#cs-journey">As-Is vs. To-Be</a></li>
-            <li><a href="#cs-routing">Lead Routing Diagram</a></li>
-            <li><a href="#cs-tradeoffs">Trade-Offs</a></li>
-            <li><a href="#cs-delivery">Delivery &amp; API QA</a></li>
-            <li><a href="#cs-outcomes">Outcomes &amp; Learnings</a></li>
+            <li><a href="#cs-problem">Problem</a></li>
+            <li><a href="#cs-evidence">Evidence</a></li>
+            <li><a href="#cs-role">My Role</a></li>
+            <li><a href="#cs-options">Options Considered</a></li>
+            <li><a href="#cs-decision">Decision</a></li>
+            <li><a href="#cs-result">Result</a></li>
+            <li><a href="#cs-lesson">Lesson</a></li>
           </ul>
         </aside>
 
         <div class="case-study-content">
-          <div class="editorial-note editorial-note--amber" role="note">
-            <span>
-              <strong>Draft Case Study:</strong> Prepared using anonymized details from my career
-              experience. Organization names, routing entities, and approximate metrics are generalized
-              to maintain confidentiality and can be refined post-publish.
-            </span>
-          </div>
 
-          <section id="cs-context" class="cs-block" aria-labelledby="heading-context">
-            <h2 id="heading-context" class="cs-section-title">Business Context &amp; Problem Statement</h2>
+          <section id="cs-problem" class="cs-block" aria-labelledby="heading-problem">
+            <h2 id="heading-problem" class="cs-section-title">1. Problem</h2>
             <p>
-              Secured lending journeys such as Loan Against Property (LAP) involve heavier eligibility,
-              identity, and collateral disclosures than unsecured loans. Across mobile and web channels,
-              every extra manual input or late-stage error increases applicant hesitation and abandoned
-              sessions—leaving both direct underwriting and adjacent lending products under-leveraged.
+              Secured lending applications (Loan Against Property) require heavier identity,
+              eligibility, and property disclosures than unsecured loans. Applicants were asked to
+              complete too many manual steps before lead capture occurred, hit validation errors
+              during ID entry, and lacked a tailored path when they qualified for a partner entity
+              or a non-collateral Home Loan alternative.
             </p>
-            <div class="cs-callout-card">
-              <h3 class="cs-subheading">Core Problem</h3>
-              <p>
-                Applicants were required to navigate too many steps before lead capture occurred,
-                encountered friction during manual ID/document entry and validation errors, and lacked
-                context-aware branching when they qualified for a partner entity or a non-collateral
-                home loan alternative.
-              </p>
-            </div>
+          </section>
+
+          <section id="cs-evidence" class="cs-block" aria-labelledby="heading-evidence">
+            <h2 id="heading-evidence" class="cs-section-title">2. Evidence</h2>
+            <p>
+              Funnel drop-offs across the mobile and web journey were tracked in
+              <strong>CleverTap</strong>, showing elevated abandonment (~5%) during the application
+              flow alongside missed early lead capture when prospects left before reaching later
+              screens. Live frontend API calls and latency were also tracked in
+              <strong>Datadog</strong> to isolate technical friction from UX drop-off.
+            </p>
           </section>
 
           <section id="cs-role" class="cs-block" aria-labelledby="heading-role">
-            <h2 id="heading-role" class="cs-section-title">My Role &amp; Multi-Squad Coordination</h2>
+            <h2 id="heading-role" class="cs-section-title">3. My Role</h2>
             <p>
-              Acting as the technical bridge across four engineering squads—<strong>Frontend, Middleware,
-              Cloud Database (Azure Cosmos DB), and CRM / CMS (Salesforce &amp; Adobe Experience Manager)</strong>—I
-              owned functional clarity from requirements through live observability.
+              As <strong>Technical Product Manager</strong> (Nov 2025 – Present), I served as the
+              bridge across four engineering squads—Frontend, Middleware, Cloud Database
+              (Azure Cosmos DB), and CRM / CMS (Salesforce &amp; Adobe Experience Manager):
             </p>
             <ul class="cs-list">
-              <li><strong>Backlog Ownership:</strong> Authored and refined a 40+ user-story revamp in Azure DevOps with clear acceptance criteria and edge-case rules.</li>
-              <li><strong>API Contract Clarity:</strong> Defined REST API requirements and request/response schemas connecting frontend capture, middleware orchestration, and CRM lead creation.</li>
-              <li><strong>In-Journey AI Scoping:</strong> Translated user drop-off friction into three practical AI features—PAN/eKYC OCR-LLM pre-fill, contextual guidance chatbot, and voice-guided error recovery.</li>
-              <li><strong>Observability &amp; Validation:</strong> Validated API payloads via Postman and monitored live frontend API calls and latency trends in Datadog post-release.</li>
+              <li>Authored and refined <strong>40+ user stories</strong> in Azure DevOps with clear acceptance criteria and edge cases.</li>
+              <li>Defined REST API requirements and request/response schemas linking frontend capture, middleware state, and automated CRM lead creation.</li>
+              <li>Scoped three in-journey AI capabilities: PAN/eKYC OCR-LLM pre-fill, contextual guidance chatbot, and voice-guided error recovery.</li>
+              <li>Validated API endpoints in <strong>Postman</strong> prior to UAT and monitored live API health and latency in <strong>Datadog</strong>.</li>
             </ul>
           </section>
 
-          <section id="cs-journey" class="cs-block" aria-labelledby="heading-journey">
-            <h2 id="heading-journey" class="cs-section-title">As-Is vs. To-Be Applicant Journey</h2>
-            <div class="cs-two-col-grid">
-              <div class="cs-comparison-card cs-comparison-card--before">
-                <span class="comparison-badge comparison-badge--before">As-Is Friction</span>
-                <h3 class="cs-subheading">Late Capture &amp; Manual Entry</h3>
-                <ul class="cs-list">
-                  <li>Lead capture occurred deeper in the flow, losing consented prospects who dropped early.</li>
-                  <li>Manual PAN/KYC entry introduced typing errors and repetitive form retries.</li>
-                  <li>Generic error messages offered limited recovery guidance mid-session.</li>
-                  <li>Non-property owners exited without a seamless cross-sell pathway.</li>
-                </ul>
-              </div>
-              <div class="cs-comparison-card cs-comparison-card--after">
-                <span class="comparison-badge comparison-badge--after">To-Be Solution</span>
-                <h3 class="cs-subheading">Early Consent, AI Assist &amp; Routing</h3>
-                <ul class="cs-list">
-                  <li><strong>Page 1 consent-led capture</strong> triggers structured CRM lead creation immediately.</li>
-                  <li><strong>OCR/LLM document scanning</strong> auto-fills key ID fields to reduce typing effort.</li>
-                  <li><strong>Contextual chatbot + voice-guided error recovery</strong> resolves stuck steps in real time.</li>
-                  <li><strong>Conditional routing</strong> matches direct, partner, and Home Loan paths automatically.</li>
-                </ul>
-              </div>
-            </div>
+          <section id="cs-options" class="cs-block" aria-labelledby="heading-options">
+            <h2 id="heading-options" class="cs-section-title">4. Options Considered</h2>
+            <ul class="cs-list">
+              <li>
+                <strong>Early Consent-Led Capture vs. Shorter First Screen:</strong> Moving lead
+                creation immediately after Page 1 improves capture for early drop-offs, provided
+                consent UX and duplicate-prevention logic stay tight.
+              </li>
+              <li>
+                <strong>Targeted In-Journey AI vs. Full Journey Rebuild:</strong> Focusing AI on
+                document entry, mid-form questions, and error recovery solves known friction faster
+                than overhauling underwriting policy.
+              </li>
+              <li>
+                <strong>Conditional Partner Branching vs. Uniform Form:</strong> Splitting partner
+                leads onto a shorter 2-page flow avoids asking applicants for underwriting fields
+                their allocation does not need.
+              </li>
+            </ul>
           </section>
 
-          <section id="cs-routing" class="cs-block" aria-labelledby="heading-routing">
-            <h2 id="heading-routing" class="cs-section-title">Conditional Lead Routing &amp; System Flow</h2>
+          <section id="cs-decision" class="cs-block" aria-labelledby="heading-decision">
+            <h2 id="heading-decision" class="cs-section-title">5. Decision</h2>
             <p>
-              To maximize relevance without duplicating screens unnecessarily, the redesigned middleware
-              and frontend evaluated applicant attributes dynamically after Page 1 lead capture:
+              Shipped an integrated revamp combining immediate Page 1 consent-led capture, three
+              targeted AI guidance features, and dynamic middleware routing into three tailored
+              destinations:
             </p>
 
             <div class="cs-diagram-card">
               <p class="cs-diagram-caption">Anonymized Architecture &amp; Conditional Routing Flow</p>
               <svg viewBox="0 0 700 220" role="img" aria-label="Architecture diagram showing Page 1 consent capture flowing through AI assist and middleware API to three conditional paths: Partner 2-page flow, Direct underwriting screen, and Home Loan cross-sell">
-                <!-- Input -->
                 <rect x="14" y="76" width="122" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
                 <text x="75" y="102" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" font-weight="700" fill="#0b1526">Page 1 Capture</text>
                 <text x="75" y="118" text-anchor="middle" font-size="9" font-family="JetBrains Mono, monospace" fill="#1d4ed8">Explicit Consent</text>
@@ -215,7 +204,6 @@
                 <line x1="136" y1="110" x2="170" y2="110" stroke="#64748b" stroke-width="2"/>
                 <polygon points="170,105 180,110 170,115" fill="#64748b"/>
 
-                <!-- AI Layer -->
                 <rect x="182" y="64" width="136" height="92" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
                 <text x="250" y="88" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" font-weight="700" fill="#0b1526">AI Assist Layer</text>
                 <text x="250" y="106" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#1d4ed8">&bull; OCR/LLM Pre-Fill</text>
@@ -225,14 +213,12 @@
                 <line x1="318" y1="110" x2="352" y2="110" stroke="#64748b" stroke-width="2"/>
                 <polygon points="352,105 362,110 352,115" fill="#64748b"/>
 
-                <!-- Orchestration -->
                 <rect x="364" y="68" width="128" height="84" rx="8" fill="#0b1526"/>
                 <text x="428" y="96" text-anchor="middle" font-size="10.5" font-family="Inter, sans-serif" font-weight="700" fill="#ffffff">Middleware API</text>
                 <text x="428" y="113" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#93c5fd">Cosmos DB State</text>
                 <text x="428" y="127" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#93c5fd">CRM Auto-Create</text>
                 <text x="428" y="141" text-anchor="middle" font-size="8" font-family="JetBrains Mono, monospace" fill="#5eead4">Datadog Monitor</text>
 
-                <!-- Branches -->
                 <path d="M492 92 C518 92, 518 40, 540 40" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
                 <polygon points="540,35.5 549,40 540,44.5" fill="#1d4ed8"/>
 
@@ -257,62 +243,46 @@
             </div>
           </section>
 
-          <section id="cs-tradeoffs" class="cs-block" aria-labelledby="heading-tradeoffs">
-            <h2 id="heading-tradeoffs" class="cs-section-title">Key Product &amp; Technical Trade-Offs</h2>
-            <ul class="cs-list">
-              <li>
-                <strong>Early Consent-Led Capture vs. Shorter First Screen:</strong> Moving lead creation
-                immediately after Page 1 required careful consent UX and payload reliability so capture
-                improved conversion without feeling intrusive or triggering duplicate CRM records.
-              </li>
-              <li>
-                <strong>Targeted In-Journey AI vs. Full Journey Rebuild:</strong> Rather than over-automating
-                underwriting policy, AI capabilities focused strictly on high-friction user moments
-                (document entry, mid-form questions, and error recovery).
-              </li>
-              <li>
-                <strong>Conditional 2-Page Partner Flow vs. Uniform Form:</strong> Partner-allocated leads
-                needed fewer upfront fields than direct underwriting leads; branching avoided forcing
-                every applicant through unnecessary inputs.
-              </li>
-            </ul>
-          </section>
-
-          <section id="cs-delivery" class="cs-block" aria-labelledby="heading-delivery">
-            <h2 id="heading-delivery" class="cs-section-title">Delivery Execution &amp; API Observability</h2>
-            <p>
-              All 40+ stories were sequenced in Azure DevOps to keep dependent squads (frontend AEM,
-              middleware orchestration, Cosmos DB state persistence, and CRM sync) unblocked. Pre-release
-              endpoint testing in <strong>Postman</strong> verified schema contracts before UAT, while
-              <strong>Datadog</strong> monitoring validated real-time API call health and latency once live.
-            </p>
-          </section>
-
-          <section id="cs-outcomes" class="cs-block" aria-labelledby="heading-outcomes">
-            <h2 id="heading-outcomes" class="cs-section-title">Outcomes &amp; Key Learnings</h2>
+          <section id="cs-result" class="cs-block" aria-labelledby="heading-result">
+            <h2 id="heading-result" class="cs-section-title">6. Result</h2>
+            <dl class="cs-result-grid">
+              <div class="cs-result-item">
+                <dt>Baseline</dt>
+                <dd>~5% funnel drop-off prior to revamp; raw pre-change lead volumes are confidential.</dd>
+              </div>
+              <div class="cs-result-item">
+                <dt>Period</dt>
+                <dd>Delivered Nov 2025 – Present across 4 engineering squads on 100% of committed timelines.</dd>
+              </div>
+              <div class="cs-result-item">
+                <dt>Measurement</dt>
+                <dd>Funnel drop-offs tracked in <strong>CleverTap</strong>; live API health and latency in <strong>Datadog</strong>.</dd>
+              </div>
+            </dl>
             <div class="cs-outcome-highlight">
-              <h3 class="cs-subheading">Indicative Impact</h3>
               <p>
-                Delivered on 100% of committed timelines across four squads, contributing to
-                approximately <strong>45% higher lead generation</strong>, <strong>~20% improved retention</strong>,
-                and funnel drop-off reduced from <strong>~5% to ~1%</strong>, while turning ineligible
-                exits into Home Loan cross-sell opportunities.
+                Drove approximately <strong>45% higher lead generation</strong>,
+                <strong>~20% improved retention</strong>, and reduced journey drop-off from
+                <strong>~5% to ~1%</strong>, while converting non-property-owner exits into
+                Home Loan cross-sell leads.
               </p>
             </div>
+          </section>
 
+          <section id="cs-lesson" class="cs-block" aria-labelledby="heading-lesson">
+            <h2 id="heading-lesson" class="cs-section-title">7. Lesson</h2>
             <div class="cs-learnings-box">
-              <h3 class="cs-subheading">Key Product Learnings</h3>
-              <ul class="cs-list">
-                <li><strong>API specs are product specs:</strong> Clear request/response schemas and edge-case rules early in grooming prevent expensive cross-squad rework late in UAT.</li>
-                <li><strong>Place AI at proven friction points:</strong> Embedded OCR pre-fill and contextual recovery directly lift completion when tied to where users actually hesitate.</li>
-                <li><strong>Plan observability before launch:</strong> Defining Datadog checks alongside functional acceptance criteria turns post-release monitoring into fast, factual troubleshooting.</li>
-              </ul>
+              <p>
+                Treating REST API schemas and Datadog observability checks as first-class acceptance
+                criteria keeps four dependent squads aligned and prevents late-stage UAT rework—while
+                placing AI strictly at measured drop-off steps produces immediate completion gains.
+              </p>
             </div>
           </section>
 
           <div class="case-study-footer-nav">
-            <a href="../index.html#projects" class="btn btn-secondary">&larr; All Projects</a>
-            <a href="enterprise-ai-suite.html" class="btn btn-primary">Next: Enterprise AI Suite &rarr;</a>
+            <a href="../index.html#projects" class="btn btn-secondary">&larr; All Case Studies</a>
+            <a href="enterprise-ai-suite.html" class="btn btn-primary">Next: Enterprise AI &rarr;</a>
           </div>
         </div>
       </div>
@@ -324,14 +294,14 @@
       <div class="footer-top">
         <div>
           <p class="footer-name">Atharva Kulkarni</p>
-          <p class="footer-tagline">Technical Product Manager &bull; Digital Lending &amp; Enterprise AI</p>
+          <p class="footer-tagline">Product Manager &bull; Digital Lending &amp; Enterprise AI</p>
         </div>
         <nav aria-label="Footer navigation">
           <ul class="footer-nav-list">
             <li><a href="../index.html#about">About</a></li>
             <li><a href="../index.html#skills">Skills</a></li>
             <li><a href="../index.html#experience">Experience</a></li>
-            <li><a href="../index.html#projects">Projects</a></li>
+            <li><a href="../index.html#projects">Case Studies</a></li>
             <li><a href="../index.html#awards">Awards</a></li>
             <li><a href="../index.html#education">Education</a></li>
             <li><a href="../index.html#contact">Contact</a></li>
@@ -341,7 +311,7 @@
       </div>
       <div class="footer-bottom">
         <p class="footer-copyright">&copy; <span id="current-year">2026</span> Atharva Kulkarni. All rights reserved.</p>
-        <p class="footer-privacy">Privacy Note: No analytics scripts or tracking cookies. Case studies are anonymized and generalized.</p>
+        <p class="footer-privacy">Privacy Note: No analytics scripts or tracking cookies. Employer and customer data are anonymized.</p>
       </div>
     </div>
   </footer>

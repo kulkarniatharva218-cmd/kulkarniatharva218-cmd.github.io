@@ -119,17 +119,21 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // =========================================================================
-  // 4. PROJECT & CASE STUDY DOMAIN FILTERING
+  // 4. PROJECT & CASE STUDY DOMAIN FILTERING (FEATURED + MORE WORK)
   // =========================================================================
   const filterButtons = document.querySelectorAll(".filter-btn");
-  const projectCards = document.querySelectorAll(".project-card[data-category]");
+  const filterableCards = document.querySelectorAll(
+    ".project-card[data-category], .more-work-card[data-category]"
+  );
+  const moreWorkSection = document.getElementById("more-work-section");
   const projectsStatus = document.getElementById("projects-status");
 
-  if (filterButtons.length > 0 && projectCards.length > 0) {
+  if (filterButtons.length > 0 && filterableCards.length > 0) {
     function applyFilter(selectedFilter) {
       let visibleCount = 0;
+      let visibleMoreWork = 0;
 
-      projectCards.forEach(function (card) {
+      filterableCards.forEach(function (card) {
         const categories = (card.getAttribute("data-category") || "")
           .split(",")
           .map(function (item) {
@@ -143,10 +147,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (shouldShow) {
           visibleCount += 1;
-          // Ensure filtered-in cards are always visible even if not re-intersected
           card.classList.add("is-revealed");
+          if (card.classList.contains("more-work-card")) {
+            visibleMoreWork += 1;
+          }
         }
       });
+
+      if (moreWorkSection) {
+        moreWorkSection.style.display = visibleMoreWork > 0 ? "" : "none";
+      }
 
       filterButtons.forEach(function (btn) {
         const isActive = btn.getAttribute("data-filter") === selectedFilter;
@@ -155,10 +165,9 @@ document.addEventListener("DOMContentLoaded", function () {
       });
 
       if (projectsStatus) {
-        const label =
-          visibleCount === 1 ? "case study" : "case studies";
+        const label = visibleCount === 1 ? "item" : "items";
         projectsStatus.textContent =
-          "Showing " + visibleCount + " of " + projectCards.length + " " + label;
+          "Showing " + visibleCount + " of " + filterableCards.length + " " + label;
       }
     }
 
